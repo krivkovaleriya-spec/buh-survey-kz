@@ -126,7 +126,7 @@
     <p class="lead">Готовлю выступление про автоматизацию с ИИ для бухгалтеров и хочу построить его на <b>реальных задачах</b>, а не общих словах. Помогите — займёт <b>5–7 минут</b>. Все ответы вижу только я, использую для доклада (анонимно, если не оставите контакт).</p>
   </div>
 
-  <form id="survey" action="https://formspree.io/f/xbgrywdw" method="POST">
+  <form id="survey">
 
     <div class="field">
       <label>Как к вам обращаться?</label>
@@ -264,12 +264,13 @@
 </div>
 
 <script>
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzkv310SeQteOlNl008yfRYxW5cNJJMYWxHUrYB8rrx2HRvynardI_jrAnFUK_KMc0Xxw/exec';
+
   const form = document.getElementById('survey');
   const btn = document.getElementById('submitBtn');
   const status = document.getElementById('status');
   const doneBlock = document.getElementById('doneBlock');
 
-  // Визуальный feedback для чекбоксов
   document.querySelectorAll('.check input').forEach(cb=>{
     cb.addEventListener('change',()=>{
       cb.closest('.check').classList.toggle('active',cb.checked);
@@ -281,30 +282,30 @@
     status.className='status';
     status.textContent='';
 
-    // собрать чекбоксы tools в одну строку для читаемости в дашборде
-    const tools = [...document.querySelectorAll('input[name=tools]:checked')].map(x=>x.value).join(', ');
-
     const fd = new FormData(form);
-    fd.delete('tools');
-    fd.append('Программы', tools);
-    fd.append('_subject', 'Новый ответ — опрос бухгалтеров КЗ');
+    const data = {};
+    for (const [k,v] of fd.entries()){
+      if (data[k]!==undefined){
+        if (!Array.isArray(data[k])) data[k]=[data[k]];
+        data[k].push(v);
+      } else data[k]=v;
+    }
+    const tools = [...document.querySelectorAll('input[name=tools]:checked')].map(x=>x.value);
+    data.tools = tools.join(', ');
 
     btn.disabled=true;
     btn.textContent='Отправляю…';
 
     try{
-      const res = await fetch(form.action, {
+      await fetch(ENDPOINT, {
         method:'POST',
-        headers:{'Accept':'application/json'},
-        body: fd
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(data)
       });
-      if (res.ok){
-        form.style.display='none';
-        doneBlock.style.display='block';
-        window.scrollTo({top:0,behavior:'smooth'});
-      } else {
-        throw new Error('Server error');
-      }
+      form.style.display='none';
+      doneBlock.style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
     }catch(err){
       status.className='status err';
       status.textContent='Не получилось отправить. Проверьте интернет и попробуйте ещё раз. Если не выйдет — напишите Валерии напрямую.';
