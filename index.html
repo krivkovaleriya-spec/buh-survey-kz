@@ -125,7 +125,7 @@
 <body>
 <div class="wrap">
 
-  <div class="hero">
+  <div class="hero" id="hero">
     <div class="kicker">Исследование · 2026</div>
     <h1>Что съедает время у бухгалтера в Казахстане?</h1>
     <p class="lead">Готовлю выступление про автоматизацию с ИИ для бухгалтеров и хочу построить его на <b>реальных задачах</b>, а не общих словах. Помогите, пожалуйста — займёт <b>5–7 минут</b>. Все ответы вижу только я, использую для доклада (анонимно, если не оставите контакт).</p>
@@ -312,6 +312,7 @@
         body: JSON.stringify(data)
       });
       form.style.display='none';
+      document.getElementById('hero').style.display='none';
       doneBlock.style.display='block';
       window.scrollTo({top:0,behavior:'smooth'});
     }catch(err){
