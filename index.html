@@ -98,6 +98,11 @@
   }
   button.submit:hover{background:var(--accent-dark)}
   button.submit:disabled{opacity:.6;cursor:wait}
+  .sending-hint{
+    display:none;text-align:center;margin-top:14px;
+    font-size:14px;color:var(--accent);font-weight:500;
+  }
+  .sending-hint.show{display:block}
   .status{margin-top:16px;padding:14px 16px;border-radius:8px;font-size:14px;display:none}
   .status.err{background:#fbeae7;color:var(--err);display:block}
   .status.ok{background:#eaf3ea;color:var(--ok);display:block}
@@ -123,7 +128,7 @@
   <div class="hero">
     <div class="kicker">Исследование · 2026</div>
     <h1>Что съедает время у бухгалтера в Казахстане?</h1>
-    <p class="lead">Готовлю выступление про автоматизацию с ИИ для бухгалтеров и хочу построить его на <b>реальных задачах</b>, а не общих словах. Помогите — займёт <b>5–7 минут</b>. Все ответы вижу только я, использую для доклада (анонимно, если не оставите контакт).</p>
+    <p class="lead">Готовлю выступление про автоматизацию с ИИ для бухгалтеров и хочу построить его на <b>реальных задачах</b>, а не общих словах. Помогите, пожалуйста — займёт <b>5–7 минут</b>. Все ответы вижу только я, использую для доклада (анонимно, если не оставите контакт).</p>
   </div>
 
   <form id="survey">
@@ -248,6 +253,7 @@
     </div>
 
     <button type="submit" class="submit" id="submitBtn">Отправить ответы</button>
+    <div class="sending-hint" id="sendingHint">Дождитесь, пожалуйста, когда данные отправятся</div>
     <div class="status" id="status"></div>
 
   </form>
@@ -269,6 +275,7 @@
   const form = document.getElementById('survey');
   const btn = document.getElementById('submitBtn');
   const status = document.getElementById('status');
+  const sendingHint = document.getElementById('sendingHint');
   const doneBlock = document.getElementById('doneBlock');
 
   document.querySelectorAll('.check input').forEach(cb=>{
@@ -295,6 +302,7 @@
 
     btn.disabled=true;
     btn.textContent='Отправляю…';
+    sendingHint.classList.add('show');
 
     try{
       await fetch(ENDPOINT, {
@@ -311,6 +319,7 @@
       status.textContent='Не получилось отправить. Проверьте интернет и попробуйте ещё раз. Если не выйдет — напишите Валерии напрямую.';
       btn.disabled=false;
       btn.textContent='Отправить ответы';
+      sendingHint.classList.remove('show');
     }
   });
 </script>
