@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Опрос бухгалтеров Казахстана · Рутинные задачи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f1ea;
+    --card:#ffffff;
+    --ink:#2b241d;
+    --ink-soft:#6b5f52;
+    --accent:#8b6f47;
+    --accent-dark:#6b5535;
+    --line:#e5ddd0;
+    --err:#b04a3a;
+    --ok:#4a7a4a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+  .hero{margin-bottom:40px}
+  .kicker{
+    font-family:'Manrope',sans-serif;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:16px;
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;font-size:44px;line-height:1.1;margin:0 0 20px;
+  }
+  .lead{font-size:17px;color:var(--ink-soft);max-width:620px;margin:0}
+  .lead b{color:var(--ink);font-weight:600}
+  form{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:36px 32px;
+    box-shadow:0 2px 20px rgba(43,36,29,.04);
+  }
+  .field{margin-bottom:26px}
+  .field:last-of-type{margin-bottom:0}
+  label{display:block;font-weight:600;margin-bottom:8px;font-size:15px}
+  .hint{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:10px;font-weight:400}
+  .req{color:var(--err);margin-left:4px}
+  input[type=text],input[type=email],input[type=number],select,textarea{
+    width:100%;
+    font-family:inherit;font-size:15px;color:var(--ink);
+    background:#fbf8f3;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 14px;
+    transition:border-color .15s,background .15s;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--accent);background:#fff;
+  }
+  textarea{resize:vertical;min-height:110px;line-height:1.5}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 12px}
+  .check{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+    background:#fbf8f3;cursor:pointer;font-size:14px;user-select:none;
+    transition:all .15s;
+  }
+  .check:hover{border-color:var(--accent)}
+  .check input{margin:0;accent-color:var(--accent)}
+  .check.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .radios{display:flex;flex-direction:column;gap:8px}
+  .radio{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}
+  .radio input{accent-color:var(--accent)}
+  .divider{
+    height:1px;background:var(--line);margin:32px -32px;
+  }
+  .section-title{
+    font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;
+    margin:0 0 6px;color:var(--ink);
+  }
+  .section-sub{font-size:14px;color:var(--ink-soft);margin:0 0 20px}
+  button.submit{
+    width:100%;
+    background:var(--accent);color:#fff;
+    font-family:inherit;font-size:16px;font-weight:600;
+    border:none;border-radius:10px;padding:16px;
+    cursor:pointer;transition:background .15s;
+    margin-top:8px;
+  }
+  button.submit:hover{background:var(--accent-dark)}
+  button.submit:disabled{opacity:.6;cursor:wait}
+  .status{margin-top:16px;padding:14px 16px;border-radius:8px;font-size:14px;display:none}
+  .status.err{background:#fbeae7;color:var(--err);display:block}
+  .status.ok{background:#eaf3ea;color:var(--ok);display:block}
+  .done{
+    text-align:center;padding:40px 20px;
+  }
+  .done h2{font-family:'Cormorant Garamond',serif;font-size:32px;margin:0 0 12px}
+  .done p{color:var(--ink-soft);margin:0}
+  footer{
+    text-align:center;margin-top:32px;font-size:13px;color:var(--ink-soft);
+  }
+  @media(max-width:640px){
+    .wrap{padding:32px 16px 60px}
+    h1{font-size:32px}
+    form{padding:24px 20px}
+    .divider{margin:28px -20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Исследование · 2026</div>
+    <h1>Что съедает время у бухгалтера в Казахстане?</h1>
+    <p class="lead">Готовлю выступление про автоматизацию с ИИ для бухгалтеров и хочу построить его на <b>реальных задачах</b>, а не общих словах. Помогите — займёт <b>5–7 минут</b>. Все ответы вижу только я, использую для доклада (анонимно, если не оставите контакт).</p>
+  </div>
+
+  <form id="survey" action="https://formspree.io/f/xbgrywdw" method="POST">
+
+    <div class="field">
+      <label>Как к вам обращаться?</label>
+      <span class="hint">Можно только имя. Не обязательно, если хотите анонимно.</span>
+      <input type="text" name="name" placeholder="Например, Айгуль">
+    </div>
+
+    <div class="field">
+      <label>Контакт для уточняющих вопросов</label>
+      <span class="hint">Telegram / WhatsApp / email — если готовы на 10-минутный созвон или пару вопросов в переписке.</span>
+      <input type="text" name="contact" placeholder="@username или email">
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="section-title">О вас</h3>
+    <p class="section-sub">Чтобы понимать контекст</p>
+
+    <div class="field">
+      <label>Формат работы<span class="req">*</span></label>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="format" value="Штатный бухгалтер в компании" required> Штатный бухгалтер в компании</label>
+        <label class="radio"><input type="radio" name="format" value="Главбух"> Главбух</label>
+        <label class="radio"><input type="radio" name="format" value="Аутсорс / веду несколько клиентов"> Аутсорс / веду несколько клиентов</label>
+        <label class="radio"><input type="radio" name="format" value="ИП / веду сама себя"> ИП / веду сама себя</label>
+        <label class="radio"><input type="radio" name="format" value="Другое"> Другое</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Опыт в профессии<span class="req">*</span></label>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="experience" value="Менее 1 года" required> Менее 1 года</label>
+        <label class="radio"><input type="radio" name="experience" value="1–3 года"> 1–3 года</label>
+        <label class="radio"><input type="radio" name="experience" value="3–7 лет"> 3–7 лет</label>
+        <label class="radio"><input type="radio" name="experience" value="7–15 лет"> 7–15 лет</label>
+        <label class="radio"><input type="radio" name="experience" value="Более 15 лет"> Более 15 лет</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Сколько компаний / клиентов ведёте одновременно?</label>
+      <input type="text" name="clients_count" placeholder="Например: 1, или 15 ИП + 3 ТОО">
+    </div>
+
+    <div class="field">
+      <label>С какими программами и сервисами работаете?</label>
+      <span class="hint">Отметьте всё, что используете регулярно</span>
+      <div class="checks" id="tools">
+        <label class="check"><input type="checkbox" name="tools" value="1С"> 1С</label>
+        <label class="check"><input type="checkbox" name="tools" value="Бухта"> Бухта</label>
+        <label class="check"><input type="checkbox" name="tools" value="СОНО"> СОНО</label>
+        <label class="check"><input type="checkbox" name="tools" value="Кабинет налогоплательщика"> Кабинет налогоплательщика</label>
+        <label class="check"><input type="checkbox" name="tools" value="ЭСФ / ИС ЭСФ"> ЭСФ / ИС ЭСФ</label>
+        <label class="check"><input type="checkbox" name="tools" value="ИС ЭАВР"> ИС ЭАВР</label>
+        <label class="check"><input type="checkbox" name="tools" value="Виртуальный склад"> Виртуальный склад</label>
+        <label class="check"><input type="checkbox" name="tools" value="Excel / Google Sheets"> Excel / Google Sheets</label>
+        <label class="check"><input type="checkbox" name="tools" value="Клиент-банк"> Клиент-банк</label>
+        <label class="check"><input type="checkbox" name="tools" value="Другое"> Другое</label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="section-title">Главное — рутина</h3>
+    <p class="section-sub">Топ задач, которые повторяются и съедают время</p>
+
+    <div class="field">
+      <label>Задача №1 — самая времязатратная<span class="req">*</span></label>
+      <span class="hint">Опишите: что делаете, в чём именно уходит время (сверка, ввод, поиск, переписка…), примерно сколько часов в неделю / месяц.</span>
+      <textarea name="task_1" required placeholder="Например: сверка банковских выписок с 1С — каждую неделю по 3–4 часа, вручную ищу расхождения и проставляю назначения платежей…"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Задача №2<span class="req">*</span></label>
+      <textarea name="task_2" required placeholder="Опишите вторую по времязатратности задачу"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Задача №3<span class="req">*</span></label>
+      <textarea name="task_3" required placeholder="И третью"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Задача №4</label>
+      <textarea name="task_4" placeholder="Если есть ещё — здорово"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Задача №5</label>
+      <textarea name="task_5" placeholder="И пятая, если наберётся"></textarea>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>Какая задача бесит больше всего и почему?<span class="req">*</span></label>
+      <span class="hint">Не обязательно самая долгая — та, от которой хочется выть. Часто именно там прячется главная боль.</span>
+      <textarea name="hate" required placeholder="Например: подготовка 300.00 — каждый квартал одно и то же, десятки формул, легко ошибиться и переделать всё с нуля…"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Пробовали что-то автоматизировать? Что вышло?</label>
+      <span class="hint">Excel-шаблоны, макросы, интеграции, чат-боты, ИИ — любой опыт. Что зашло, что нет.</span>
+      <textarea name="tried" placeholder="Например: сделали шаблон в Excel для табеля — сэкономил час в неделю. Пробовали ChatGPT для писем клиентам — иногда помогает…"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Что бы вы делегировали ИИ прямо сейчас, если бы он умел?</label>
+      <textarea name="dream" placeholder="Мечтательный вопрос — какая задача первой ушла бы с ваших плеч?"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Готовы на короткий созвон (10–15 мин) для уточнений?</label>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="call_ready" value="Да, пишите"> Да, пишите</label>
+        <label class="radio"><input type="radio" name="call_ready" value="Только в переписке"> Только в переписке</label>
+        <label class="radio"><input type="radio" name="call_ready" value="Нет, спасибо"> Нет, спасибо</label>
+      </div>
+    </div>
+
+    <button type="submit" class="submit" id="submitBtn">Отправить ответы</button>
+    <div class="status" id="status"></div>
+
+  </form>
+
+  <div id="doneBlock" style="display:none">
+    <div class="done">
+      <h2>Спасибо огромное 🙏</h2>
+      <p>Ваши ответы пришли. Пойдут в выступление — сделаю его максимально полезным именно для вас.</p>
+    </div>
+  </div>
+
+  <footer>Опрос собирает Валерия Кривко · для выступления по ИИ-автоматизации</footer>
+
+</div>
+
+<script>
+  const form = document.getElementById('survey');
+  const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('status');
+  const doneBlock = document.getElementById('doneBlock');
+
+  // Визуальный feedback для чекбоксов
+  document.querySelectorAll('.check input').forEach(cb=>{
+    cb.addEventListener('change',()=>{
+      cb.closest('.check').classList.toggle('active',cb.checked);
+    });
+  });
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    status.className='status';
+    status.textContent='';
+
+    // собрать чекбоксы tools в одну строку для читаемости в дашборде
+    const tools = [...document.querySelectorAll('input[name=tools]:checked')].map(x=>x.value).join(', ');
+
+    const fd = new FormData(form);
+    fd.delete('tools');
+    fd.append('Программы', tools);
+    fd.append('_subject', 'Новый ответ — опрос бухгалтеров КЗ');
+
+    btn.disabled=true;
+    btn.textContent='Отправляю…';
+
+    try{
+      const res = await fetch(form.action, {
+        method:'POST',
+        headers:{'Accept':'application/json'},
+        body: fd
+      });
+      if (res.ok){
+        form.style.display='none';
+        doneBlock.style.display='block';
+        window.scrollTo({top:0,behavior:'smooth'});
+      } else {
+        throw new Error('Server error');
+      }
+    }catch(err){
+      status.className='status err';
+      status.textContent='Не получилось отправить. Проверьте интернет и попробуйте ещё раз. Если не выйдет — напишите Валерии напрямую.';
+      btn.disabled=false;
+      btn.textContent='Отправить ответы';
+    }
+  });
+</script>
+</body>
+</html>
